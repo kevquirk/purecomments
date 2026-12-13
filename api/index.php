@@ -410,6 +410,15 @@ function register_submit_attempt(array $config, string $ip): void
     $windowSeconds = 10 * 60;
     $now = time();
     $store = load_submit_rate_limit_store($config);
+    foreach ($store as $storedKey => $entry) {
+        $recent = array_filter(
+            (array)($entry['attempts'] ?? []),
+            static fn($ts): bool => is_int($ts) && $ts >= ($now - $windowSeconds)
+        );
+        if (!$recent) {
+            unset($store[$storedKey]);
+        }
+    }
     $key = hash('sha256', $ip);
     $attempts = array_values(array_filter(
         (array)($store[$key]['attempts'] ?? []),
