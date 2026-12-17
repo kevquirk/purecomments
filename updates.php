@@ -987,7 +987,7 @@ $styleVersion = filemtime(__DIR__ . '/public/style.css');
                             </ul>
                         <?php endif; ?>
 
-                        <form method="post" action="<?php echo h(pc_url('/updates.php', $config)); ?>" onsubmit="return confirm(<?php echo json_encode(t('updates.confirm_apply')); ?>);">
+                        <form method="post" action="<?php echo h(pc_url('/updates.php', $config)); ?>" onsubmit="return confirm(<?php echo h((string) json_encode(t('updates.confirm_apply'))); ?>);">
                             <input type="hidden" name="csrf_token" value="<?php echo h((string) $_SESSION['csrf_token']); ?>">
                             <button class="button" type="submit" name="apply_update" value="1">
                                 <svg class="button-icon" aria-hidden="true" focusable="false"><use href="<?php echo h(pc_url('/public/icons/sprite.svg', $config)); ?>#icon-upgrade"></use></svg>
@@ -1011,11 +1011,11 @@ $styleVersion = filemtime(__DIR__ . '/public/style.css');
                             <?php endforeach; ?>
                         </select>
                         <div class="admin-action">
-                            <button class="button" type="submit" name="restore_backup" value="1" onclick="return confirm(<?php echo json_encode(t('updates.confirm_restore')); ?>);">
+                            <button class="button" type="submit" name="restore_backup" value="1" onclick="return confirm(<?php echo h((string) json_encode(t('updates.confirm_restore'))); ?>);">
                                 <svg class="button-icon" aria-hidden="true" focusable="false"><use href="<?php echo h(pc_url('/public/icons/sprite.svg', $config)); ?>#icon-upgrade"></use></svg>
                                 <?php echo h(t('updates.restore_btn')); ?>
                             </button>
-                            <button class="button danger" type="submit" name="delete_backup" value="1" onclick="return confirm(<?php echo json_encode(t('updates.confirm_delete_backup')); ?>);">
+                            <button class="button danger" type="submit" name="delete_backup" value="1" onclick="return confirm(<?php echo h((string) json_encode(t('updates.confirm_delete_backup'))); ?>);">
                                 <svg class="button-icon" aria-hidden="true" focusable="false"><use href="<?php echo h(pc_url('/public/icons/sprite.svg', $config)); ?>#icon-delete"></use></svg>
                                 <?php echo h(t('updates.delete_backup_btn')); ?>
                             </button>

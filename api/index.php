@@ -236,7 +236,7 @@ function handle_webmention_endpoint(array $config): void
 
 function handle_submit_comment(array $config): void
 {
-    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    $ip = pc_get_client_ip();
 
     if (is_submit_rate_limited($config, $ip)) {
         respond_json(['error' => t('api.rate_limited')], 429);

@@ -234,7 +234,7 @@ function render_admin_comments_table(
                                 name="action"
                                 value="delete"
                                 class="danger"
-                                onclick="return confirm(<?php echo json_encode(t($isThreadRoot ? 'comments.confirm_delete_thread' : 'comments.confirm_delete_comment')); ?>);"
+                                onclick="return confirm(<?php echo e((string) json_encode(t($isThreadRoot ? 'comments.confirm_delete_thread' : 'comments.confirm_delete_comment'))); ?>);"
                             >
                                 <svg class="button-icon" aria-hidden="true" focusable="false"><use href="<?php echo e(pc_url('/public/icons/sprite.svg', $config)); ?>#icon-delete"></use></svg>
                                 <span><?php echo e(t($isThreadRoot ? 'comments.delete_thread_btn' : 'comments.delete_btn')); ?></span>
@@ -356,7 +356,7 @@ function render_admin_author_replies(
                             <span><?php echo e(t('comments.publish_btn')); ?></span>
                         </button>
                     <?php endif; ?>
-                    <button type="submit" name="action" value="delete" class="danger" onclick="return confirm(<?php echo json_encode(t('comments.confirm_delete_reply')); ?>);">
+                    <button type="submit" name="action" value="delete" class="danger" onclick="return confirm(<?php echo e((string) json_encode(t('comments.confirm_delete_reply'))); ?>);">
                         <svg class="button-icon" aria-hidden="true" focusable="false"><use href="<?php echo e(pc_url('/public/icons/sprite.svg', $config)); ?>#icon-delete"></use></svg>
                         <span><?php echo e(t('comments.delete_reply_btn')); ?></span>
                     </button>

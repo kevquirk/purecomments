@@ -118,7 +118,7 @@ function admin_logout(): void
 
 function get_client_ip(): string
 {
-    return (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    return pc_get_client_ip();
 }
 
 function login_rate_limit_retry_after(array $config, string $username, string $ip): int
