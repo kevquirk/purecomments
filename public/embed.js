@@ -166,7 +166,7 @@
     if (isAutoLoad) {
         if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver(function (entries) {
-                if (entries[0] && entries[0].isIntersecting) {
+                if (entries.some(function (entry) { return entry.isIntersecting; })) {
                     observer.disconnect();
                     loadComments();
                 }

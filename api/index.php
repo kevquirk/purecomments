@@ -247,6 +247,14 @@ function handle_submit_comment(array $config): void
         respond_json(['error' => 'Validation failed'], 422);
     }
 
+    register_submit_attempt($config, $ip);
+
+    foreach (['post_slug', 'name', 'email', 'website', 'content', 'parent_id', 'trap_field', 'surname'] as $field) {
+        if (isset($input[$field]) && !is_scalar($input[$field])) {
+            respond_json(['error' => 'Validation failed'], 422);
+        }
+    }
+
     $postSlug = isset($input['post_slug']) ? trim((string)$input['post_slug']) : '';
     $name = isset($input['name']) ? trim((string)$input['name']) : '';
     $email = isset($input['email']) ? trim((string)$input['email']) : '';
@@ -259,8 +267,6 @@ function handle_submit_comment(array $config): void
     if ($honeypot !== '' || !is_valid_spam_challenge_answer($config, $challenge)) {
         respond_json(['error' => 'Validation failed'], 422);
     }
-
-    register_submit_attempt($config, $ip);
 
     if (!validate_post_slug($postSlug)) {
         respond_json(['error' => 'Validation failed'], 422);
