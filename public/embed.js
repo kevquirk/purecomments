@@ -102,6 +102,7 @@
     loadButton.className = 'button load';
 
     let apiData = null;
+    let useFallback = false;
     let commentsLoaded = false;
 
     const fetchPromise = apiFetch(
@@ -517,6 +518,10 @@
 
         form.addEventListener('submit', function (event) {
             event.preventDefault();
+            if (submit.disabled) {
+                return;
+            }
+            submit.disabled = true;
             status.textContent = s.submitting;
             status.classList.remove('success');
             status.classList.remove('error');
@@ -565,6 +570,9 @@
                 .catch(function () {
                     status.textContent = s.submit_error;
                     status.classList.add('error');
+                })
+                .finally(function () {
+                    submit.disabled = false;
                 });
         });
 
@@ -669,8 +677,12 @@
     }
 
     function apiFetch(primaryUrl, fallbackUrl, init) {
+        if (init && init.method === 'POST') {
+            return fetch(useFallback ? fallbackUrl : primaryUrl, init);
+        }
         return fetch(primaryUrl, init).then(function (response) {
             if (response.status === 404 && fallbackUrl) {
+                useFallback = true;
                 return fetch(fallbackUrl, init);
             }
             return response;
@@ -678,6 +690,7 @@
             if (!fallbackUrl) {
                 throw new Error('Request failed');
             }
+            useFallback = true;
             return fetch(fallbackUrl, init);
         });
     }
